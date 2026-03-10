@@ -1,0 +1,74 @@
+[gd_scene load_steps=5 format=3 uid="uid://dhhdywrfb0mag"]
+
+[ext_resource type="PackedScene" uid="uid://bprbv5wca5pvw" path="res://box.tscn" id="1_j184h"]
+[ext_resource type="PackedScene" uid="uid://bb7ih1veyusin" path="res://CAPSULE.tscn" id="3_gmibx"]
+[ext_resource type="PackedScene" uid="uid://1dvg76dvsxls" path="res://finishlevelcube.tscn" id="4_wugx6"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_j184h"]
+albedo_color = Color(1, 0, 1, 1)
+
+[node name="the world" type="Node3D"]
+
+[node name="Camera3D" type="Camera3D" parent="."]
+transform = Transform3D(-0.9999919, 0.003161364, 0.0025102245, 0.003947145, 0.8960529, 0.44392988, -0.00084587006, 0.44393617, -0.896058, -0.078472614, 3.1128128, -2.3288338)
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="."]
+transform = Transform3D(-0.9788361, -0.16836964, 0.11632545, -0.1437585, 0.9702714, 0.19469711, -0.14564835, 0.17385378, -0.9739412, 0.2445997, 3.5293405, -1.3835189)
+
+[node name="StaticBody3D" parent="." instance=ExtResource("1_j184h")]
+
+[node name="StaticBody3D2" parent="." instance=ExtResource("1_j184h")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1, 0, 0)
+
+[node name="MeshInstance3D" parent="StaticBody3D2" index="0"]
+material_override = SubResource("StandardMaterial3D_j184h")
+
+[node name="StaticBody3D3" parent="." instance=ExtResource("1_j184h")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1, 0, 1)
+
+[node name="StaticBody3D4" parent="." instance=ExtResource("1_j184h")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 1)
+
+[node name="StaticBody3D5" parent="." instance=ExtResource("1_j184h")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1, 0, 2)
+
+[node name="StaticBody3D6" parent="." instance=ExtResource("1_j184h")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 2)
+
+[node name="CharacterBody3D" parent="." instance=ExtResource("3_gmibx")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.10422379, 2.2113616, 2.5910625)
+
+[node name="finishlevelcube" parent="." instance=ExtResource("4_wugx6")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.9998648, 0.9974744, 9.918213e-05)
+
+[node name="StaticBody3D7" parent="." instance=ExtResource("1_j184h")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1, 0, 0)
+
+[node name="StaticBody3D8" parent="." instance=ExtResource("1_j184h")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1, 0, 1)
+
+[node name="StaticBody3D9" parent="." instance=ExtResource("1_j184h")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1, 0, 2)
+
+[node name="StaticBody3D10" parent="." instance=ExtResource("1_j184h")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1, 0, 3)
+
+[node name="StaticBody3D11" parent="." instance=ExtResource("1_j184h")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 3)
+
+[node name="StaticBody3D12" parent="." instance=ExtResource("1_j184h")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1, 0, 3)
+
+[node name="StaticBody3D13" parent="." instance=ExtResource("1_j184h")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2, 0, 0)
+
+[node name="StaticBody3D14" parent="." instance=ExtResource("1_j184h")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2, 1, 0)
+
+[node name="StaticBody3D15" parent="." instance=ExtResource("1_j184h")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2, 0, 2)
+
+[node name="StaticBody3D16" parent="." instance=ExtResource("1_j184h")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2, 1, 2)
+
+[editable path="StaticBody3D2"]

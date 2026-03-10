@@ -1,0 +1,65 @@
+[gd_scene load_steps=6 format=3 uid="uid://bb7ih1veyusin"]
+
+[ext_resource type="Script" uid="uid://67i2kkv6sxy8" path="res://capsule.gd" id="1_cp0cb"]
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_7ukt4"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_cp0cb"]
+albedo_color = Color(0.16862746, 0.38431373, 0, 1)
+
+[sub_resource type="CapsuleMesh" id="CapsuleMesh_cp0cb"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_cp0cb"]
+bg_color = Color(0.19895971, 0.6602912, 0.7899677, 1)
+
+[node name="CharacterBody3D" type="CharacterBody3D"]
+script = ExtResource("1_cp0cb")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+shape = SubResource("CapsuleShape3D_7ukt4")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="."]
+material_override = SubResource("StandardMaterial3D_cp0cb")
+mesh = SubResource("CapsuleMesh_cp0cb")
+
+[node name="CanvasLayer" type="CanvasLayer" parent="."]
+
+[node name="Control" type="Control" parent="CanvasLayer"]
+layout_mode = 3
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -576.0
+offset_top = -324.0
+offset_right = 576.0
+offset_bottom = 324.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="ProgressBar" type="ProgressBar" parent="CanvasLayer/Control"]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.162
+anchor_top = 0.93600005
+anchor_right = 0.162
+anchor_bottom = 0.93600005
+offset_left = -168.624
+offset_top = -27.528015
+offset_right = 169.376
+offset_bottom = 27.471985
+theme_override_styles/background = SubResource("StyleBoxFlat_cp0cb")
+show_percentage = false
+
+[node name="Label" type="Label" parent="CanvasLayer/Control"]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.95600003
+anchor_top = 0.95900005
+anchor_right = 0.95600003
+anchor_bottom = 0.95900005
+offset_left = -53.31201
+offset_top = -20.432007
+offset_right = 53.68799
+offset_bottom = 20.567993
+text = "Lives: x"
